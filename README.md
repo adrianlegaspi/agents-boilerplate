@@ -13,6 +13,8 @@ apply.sh                       Harness that installs this into a project
 .agents/                       Stack expansions, one subfolder per stack
   godot/                       AGENTS.md expansion + generic .gitignore
   node/                        AGENTS.md expansion + generic .gitignore
+docs/
+  project_references.md        Catalog template for verified reference projects
 .githooks/
   commit-msg                   Conventional Commits check
   install.sh                   Points core.hooksPath at .githooks
@@ -35,9 +37,11 @@ The stack is detected from `package.json` or `project.godot`. The harness:
 1. Copies the matching expansion to `<target>/.agents/<stack>/`.
 2. Writes `AGENTS.md` and `CLAUDE.md`, unless they already exist. A project
    may have appended its own rules, so replacing them needs `-f`.
-3. Merges the stack `.gitignore` into the target's as a marked block, leaving
+3. Writes `docs/project_references.md` only when missing, keeping any
+   project-recorded references even when `-f` is passed.
+4. Merges the stack `.gitignore` into the target's as a marked block, leaving
    any entries the project already had.
-4. Copies `.githooks/` and sets `core.hooksPath` when the target is a git
+5. Copies `.githooks/` and sets `core.hooksPath` when the target is a git
    repo.
 
 Re-running is safe. It refreshes the managed pieces in place, so pulling

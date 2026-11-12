@@ -75,6 +75,15 @@ install_doc() {
 install_doc AGENTS.md "$src/AGENTS.md"
 install_doc CLAUDE.md "$src/CLAUDE.md"
 
+# Seed the reference catalog once; keep existing project entries even with -f.
+if [ -f "$target/docs/project_references.md" ]; then
+  echo "  docs/project_references.md  kept (exists)"
+else
+  mkdir -p "$target/docs"
+  cp "$src/docs/project_references.md" "$target/docs/project_references.md"
+  echo "  docs/project_references.md  written"
+fi
+
 # 3. .gitignore, merged as a marked block so local entries survive a re-run.
 ignore="$target/.gitignore"
 begin="# --- boilerplate:$stack (managed, edits are overwritten) ---"

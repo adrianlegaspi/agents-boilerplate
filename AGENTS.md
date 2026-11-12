@@ -58,6 +58,18 @@ its principle manually instead of skipping it.
    observe. If you couldn't run or test something, say so explicitly instead
    of implying it works. "Should work" and "verified working" are different
    claims — use the right one.
+6. **Investigate professional references before implementing.** Before
+   implementing any new feature, patch or fix, inspect how established
+   professional projects solve the same problem. Implementing without a
+   professional reference is improvising, and improvising is a bad approach.
+   Check [docs/project_references.md](./docs/project_references.md) first. If
+   a listed reference fits the current task, use it and cross-check others
+   when warranted. If no listed reference fits adequately, fall back to
+   looking up new professional references and document useful findings in
+   [docs/project_references.md](./docs/project_references.md) so future work
+   is faster. Using only one reference for everything is a bad approach:
+   match references to the specific domain rather than forcing one listed
+   project onto every task.
 
 ## Code quality
 
